@@ -1,21 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="el">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://player.vimeo.com; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'self'; object-src 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
+    <meta name="description" content="Το στούντιο Τριπόδι αναλαμβάνει χρωματική διόρθωση (colour correction), ψηφιακά εφέ (VFX) και DCP authoring για ταινίες, σειρές, ντοκιμαντέρ και corporate videos.">
     <meta name="author" content="">
     <link rel="icon" href="/docs/4.0/assets/img/favicons/favicon.ico">
 
     <title>στούντιο Τριπόδι // Χρωματική διόρθωση // Ψηφιακά εφέ // Colour correction // VFX // DCP</title>
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/4.0/examples/cover/">
+    <link rel="canonical" href="https://tripodi.gr/">
 
     <!-- Bootstrap core CSS -->
-    <link href="../dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Custom styles for this template -->
     <link href="cover.css" rel="stylesheet">
+    <link href="site.css?v=8" rel="stylesheet">
+    <link href="animations.css" rel="stylesheet">
+    <script src="backgrounds.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -43,10 +48,11 @@
     <div class="cover-container d-flex h-100 p-3 mx-auto flex-column">
       <header class="masthead mb-auto">
         <div class="inner">
-          <img src='../images/tripodi_logo.png' height='50px'/>
+          <img src='images/tripodi_logo.png' height='50px'/>
           <h3 class="masthead-brand">στούντιο Τριπόδι</h3>
           <nav class="nav nav-masthead justify-content-center">
             <a class="nav-link active" href="#">Αρχική</a>
+            <a class="nav-link" href="portfolio.html">Πορτφόλιο</a>
             <a class="nav-link" href="team.html">Ομάδα</a>
             <a class="nav-link" href="contact.html">Επικοινωνία</a>
           </nav>
@@ -56,14 +62,28 @@
       <main role="main" class="inner cover">
         <h1 class="cover-heading">Χρώμα για ταινίες</h1>
         <p class="lead">Χρωματική διόρθωση και ψηφιακά εφέ σε κάθε ένα πίξελ και κάθε καρέ της εικόνας σας</p>
-        <div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1000050012?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;" title="&amp;Tau;&amp;rho;&amp;iota;&amp;pi;ό&amp;delta;&amp;iota; Colour Showreel 2024"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
+        <div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1000050012?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;" title="&amp;Tau;&amp;rho;&amp;iota;&amp;pi;ό&amp;delta;&amp;iota; Colour Showreel 2024"></iframe></div>
         <!--<p class="lead">
           <a href="#" class="btn btn-lg btn-secondary">Κλείσε κλήση</a>
         </p>-->
         <p class="lead"><br/>Colour Correction &nbsp; | &nbsp; VFX &nbsp; | &nbsp; DCP Authoring</p>
+        <h2 class="home-subtitle">Η ταινία σας μπήκε σε φεστιβάλ;</h2>
+        <p class="lead2">Στείλτε μας το τελικό αρχείο και την ημερομηνία της προβολής και αναλαμβάνουμε το DCP.</p>
+        <a class="btn btn-gold" href="contact.html">Μιλήστε μας</a>
       </main>
 
-      <footer class="mastfoot mt-auto">
+      <section class="home-festivals mt-auto">
+        <ul class="laurels">
+          <li class="laurel"><span class="laurel-text"><span class="laurel-name">Locarno<br>Film Festival</span></span></li>
+          <li class="laurel"><span class="laurel-text"><span class="laurel-name">Sarajevo<br>Film Festival</span></span></li>
+          <li class="laurel"><span class="laurel-text"><span class="laurel-name">Reykjavik<br>International<br>Film Festival</span></span></li>
+          <li class="laurel"><span class="laurel-text"><span class="laurel-name">Thessaloniki<br>International<br>Film Festival</span></span></li>
+          <li class="laurel"><span class="laurel-text"><span class="laurel-name">Vancouver<br>International<br>Film Festival</span></span></li>
+          <li class="laurel"><span class="laurel-text"><span class="laurel-name">Drama<br>International<br>Short Film Festival</span></span></li>
+        </ul>
+      </section>
+
+      <footer class="mastfoot">
         <div class="inner">
           <p>&copy; στούντιο Τριπόδι</p>
         </div>
@@ -71,12 +91,5 @@
     </div>
 
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-    <script>window.jQuery || document.write('<script src="../../assets/js/vendor/jquery-slim.min.js"><\/script>')</script>
-    <script src="../../assets/js/vendor/popper.min.js"></script>
-    <script src="../../dist/js/bootstrap.min.js"></script>
   </body>
 </html>

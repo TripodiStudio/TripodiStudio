@@ -1,0 +1,238 @@
+/*
+ * Portfolio page. Loaded after cover.css and only changes what this page needs.
+ */
+
+/* Let the page grow past one screen and keep the background behind all of it */
+.portfolio-page {
+  height: auto;
+  min-height: 100%;
+  background-color: #000;
+}
+
+/* Plain black instead of a background photo, so the stills stand out */
+.portfolio-page::before {
+  display: none;
+}
+
+/* Black past the page edge too, when people over-scroll on phones and Macs */
+html:has(.portfolio-page) {
+  background-color: #000;
+}
+
+.portfolio-container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Same header width as the other pages, so the menu doesn't jump between pages */
+.portfolio-container .masthead .inner {
+  max-width: 40em;
+  margin: 0 auto;
+}
+
+.portfolio {
+  padding: 0 1rem 3rem;
+}
+
+.portfolio .cover-heading {
+  margin-bottom: 2rem;
+}
+
+/*
+ * Grid
+ * Fits as many 320px+ columns as the screen allows:
+ * 5 on a full HD monitor, fewer on smaller screens, 1 on a phone.
+ * Bigger monitors stay at 5 and the thumbnails grow instead.
+ */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 2rem 1.5rem;
+}
+
+@media (min-width: 2000px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.project-thumb {
+  position: relative;
+  padding-top: 56.25%; /* 16:9 */
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, .12);
+}
+
+.project-thumb img,
+.project-thumb iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.project-link {
+  display: block;
+  text-decoration: none;
+}
+
+.project-link:hover,
+.project-link:focus {
+  text-decoration: none;
+}
+
+.project-link .project-thumb {
+  transition: opacity .2s;
+}
+
+.project-link:hover .project-thumb,
+.project-link:focus-visible .project-thumb {
+  opacity: .75;
+}
+
+.project-title {
+  margin: .75rem 0 .25rem;
+  font-size: 1.3rem;
+}
+
+.project-meta {
+  margin: 0;
+  color: rgba(255, 255, 255, .7);
+  text-shadow: 0 .05rem .2rem rgba(0, 0, 0, .9);
+}
+
+
+/*
+ * Project popup
+ */
+.popup-open {
+  overflow: hidden;
+}
+
+.project-popup {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 4rem 1rem 3rem;
+  border: 0;
+  overflow-y: auto;
+  color: #fff;
+  background-color: #000;
+  overscroll-behavior: contain;
+}
+
+.project-popup::backdrop {
+  background-color: rgba(0, 0, 0, .5);
+}
+
+.project-close {
+  position: fixed;
+  top: .5rem;
+  right: 1rem;
+  z-index: 1;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: #fff;
+  background: rgba(0, 0, 0, .6);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Previous and next project, on either side of the popup */
+.project-step {
+  position: fixed;
+  top: 50%;
+  z-index: 1;
+  width: 3rem;
+  height: 3rem;
+  margin-top: -1.5rem;
+  padding: 0 0 .3rem;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: #fff;
+  background: rgba(0, 0, 0, .6);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.project-step:hover,
+.project-step:focus-visible {
+  background: rgba(201, 162, 75, .85);
+}
+
+.project-step-previous {
+  left: 1rem;
+}
+
+.project-step-next {
+  right: 1rem;
+}
+
+/* On a phone they sit at the bottom corners, out of the way of the pictures */
+@media (max-width: 700px) {
+  .project-step {
+    top: auto;
+    bottom: 1rem;
+    margin-top: 0;
+  }
+}
+
+.project-details {
+  max-width: 60em;
+  margin: 0 auto;
+}
+
+.project-details-title {
+  margin: 1.5rem 0;
+}
+
+.project-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.project-fact dt {
+  font-weight: 400;
+  color: rgba(255, 255, 255, .7);
+}
+
+.project-fact dd {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.project-cta {
+  margin-top: 2.5rem;
+}
+
+.project-stills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+/* Show each still whole, so credits and frames of other shapes aren't cropped */
+.project-stills .project-thumb {
+  background-color: transparent;
+}
+
+.project-stills .project-thumb img {
+  object-fit: contain;
+}

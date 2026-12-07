@@ -1,0 +1,434 @@
+/*
+ * Styles shared by all pages. Loaded after cover.css.
+ */
+
+/* Let pages grow past one screen */
+body {
+  height: auto;
+  min-height: 100%;
+  background-image: none;
+  background-color: transparent;
+  text-shadow: 0 .05rem .1rem rgba(0, 0, 0, .575);
+}
+
+.cover-container.h-100 {
+  height: auto !important;
+  min-height: 100vh;
+}
+
+/* The background photo sits on its own layer, so it can be graded on load (see animations.css) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background-image: var(--page-background, url(images/backgrounds/defile.webp));
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+
+/*
+ * Home page
+ */
+.home-subtitle {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.5rem;
+}
+
+
+/* Pushed to the bottom of the page, just above the copyright */
+.home-festivals {
+  padding-top: 2.5rem;
+}
+
+.home-festivals .home-subtitle {
+  margin-top: 0;
+}
+
+/* Three on top and three below, or on wide screens all six on one row, wider than the column */
+.home-festivals .laurels {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1200px) {
+  .home-festivals .laurels {
+    max-width: none;
+    margin-right: -240px;
+    margin-left: -240px;
+  }
+}
+
+/* Each laurel fits its own name, so the branches sit close to the text on both sides */
+.home-festivals .laurel {
+  gap: 0;
+}
+
+.home-festivals .laurel-text {
+  width: auto;
+  padding: 0 1px;
+  white-space: nowrap;
+}
+
+.home-festivals .laurel-name {
+  margin-bottom: 0;
+}
+
+
+/*
+ * Call to action button
+ */
+.btn-gold,
+.btn-gold:hover,
+.btn-gold:focus {
+  padding: .6rem 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-shadow: none;
+  background-color: #c9a24b;
+  border: 0;
+  border-radius: 5px;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: #dcb860;
+}
+
+
+/*
+ * Laurels
+ */
+.laurels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Real margins, so the 20 pixels on each side hold in every browser */
+.laurel {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  margin: 0 20px 20px;
+}
+
+.laurel::before,
+.laurel::after {
+  content: "";
+  flex: none;
+  width: 1.6rem; /* a real width, as Firefox doesn't count a flex size when measuring the laurel */
+  height: 4rem;
+  background: url(images/laurel-branch.svg) center center / contain no-repeat;
+}
+
+.laurel::after {
+  transform: scaleX(-1);
+}
+
+.laurel-text {
+  width: 4.75rem;
+  font-size: .85rem;
+  line-height: 1.15;
+}
+
+.laurel-name {
+  display: block;
+  margin-bottom: .2rem;
+  font-weight: 700;
+}
+
+
+/*
+ * Before/after slider
+ */
+.compare {
+  margin-bottom: 2rem;
+}
+
+.compare-frame {
+  --split: 50%;
+  position: relative;
+  padding-top: 56.25%; /* 16:9 */
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, .12);
+}
+
+.compare-frame img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare-before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.compare-label {
+  position: absolute;
+  top: .5rem;
+  padding: 0 .5rem;
+  font-size: .9rem;
+  background-color: rgba(0, 0, 0, .55);
+  pointer-events: none;
+}
+
+.compare-label-before {
+  left: .5rem;
+}
+
+.compare-label-after {
+  right: .5rem;
+}
+
+/* The real control is invisible and covers the whole picture, so it works by mouse, touch and keyboard */
+.compare-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  margin-left: -1px;
+  background-color: #fff;
+  pointer-events: none;
+}
+
+.compare-handle::after {
+  content: "\2194";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 2.1rem;
+  color: #333;
+  text-shadow: none;
+  background-color: #fff;
+}
+
+.compare-slider:focus-visible ~ .compare-handle {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+
+/*
+ * Live scopes
+ */
+.scope {
+  margin: 1rem 0 0;
+}
+
+.scope canvas {
+  display: block;
+  width: 100%;
+  background-color: #000;
+}
+
+.scope figcaption {
+  margin-top: .25rem;
+  font-size: .9rem;
+  color: rgba(255, 255, 255, .7);
+}
+
+
+/*
+ * Team page
+ */
+.person {
+  margin-bottom: 3.5rem;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+}
+
+/* Square portrait with the vectorscope next to it */
+.compare-portrait {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.compare-portrait .compare-frame {
+  padding-top: 100%;
+}
+
+/* No Πριν/Μετά labels on the portraits */
+.compare-portrait .compare-label {
+  display: none;
+}
+
+.compare-portrait .scope {
+  margin: 0;
+}
+
+/* On a phone the vectorscope goes under the portrait */
+@media (max-width: 480px) {
+  .compare-portrait {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .compare-portrait .compare-frame {
+    width: 100%;
+  }
+
+  .compare-portrait .scope {
+    width: 15rem;
+    max-width: 100%;
+  }
+}
+
+.film-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/*
+ * Contact form
+ */
+.contact-form {
+  margin: 2rem auto 0;
+  text-align: left;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="tel"],
+.contact-form select,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: .7rem .9rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  text-shadow: none;
+  background-color: #fff;
+  border: 0;
+  border-radius: 3px;
+}
+
+.contact-form ::placeholder {
+  color: #777;
+  opacity: 1;
+}
+
+.contact-form select:invalid,
+.contact-form select.is-empty {
+  color: #777;
+}
+
+.contact-form select option {
+  color: #1a1a1a;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 2px solid #c9a24b;
+  outline-offset: 0;
+}
+
+.contact-form .is-missing {
+  outline: 2px solid #e0896b;
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+}
+
+@media (max-width: 480px) {
+  .form-row-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-form fieldset {
+  margin: 0 0 1rem;
+}
+
+.contact-form legend {
+  margin-bottom: .25rem;
+  font-size: 1.1rem;
+}
+
+.contact-form .check {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 0 1.25rem .5rem 0;
+  font-size: 1.1rem;
+}
+
+.contact-form .btn-gold {
+  display: block;
+  margin: .5rem auto 0;
+  font-size: 1.1rem;
+}
+
+.form-error {
+  color: #ffd2c2;
+  text-align: center;
+}
+
+.form-note {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+.form-note.form-success {
+  font-size: 1.25rem; /* the same size as the text above the form */
+  color: #b9f2b0;
+}
+
+/* Hidden field that only spam bots fill in */
+.form-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+/* ===== TEMPORARY: black background on every page, to try the look. Delete this block to bring the photos back. ===== */
+html,
+body {
+  background-color: #000;
+}
+
+body::before {
+  display: none;
+}
+/* ===== END TEMPORARY ===== */

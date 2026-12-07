@@ -1,21 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="el">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://player.vimeo.com; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'self'; object-src 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
+    <meta name="description" content="Επικοινωνήστε με το στούντιο Τριπόδι για χρωματική διόρθωση, VFX και DCP στο επόμενο πρότζεκτ σας: σειρές, μικρού μήκους ταινίες, ντοκιμαντέρ και corporate videos.">
     <meta name="author" content="">
     <link rel="icon" href="/docs/4.0/assets/img/favicons/favicon.ico">
 
-    <title>στούντιο Τριπόδι // Χρωματική διόρθωση // Ψηφιακά εφέ // Colour correction // VFX</title>
+    <title>Επικοινωνία // στούντιο Τριπόδι // Χρωματική διόρθωση // Ψηφιακά εφέ // Colour correction // VFX // DCP</title>
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/4.0/examples/cover/">
+    <link rel="canonical" href="https://tripodi.gr/contact.html">
 
     <!-- Bootstrap core CSS -->
-    <link href="../dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Custom styles for this template -->
     <link href="cover3.css" rel="stylesheet">
+    <link href="site.css?v=8" rel="stylesheet">
+    <link href="animations.css" rel="stylesheet">
+    <script src="backgrounds.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"> 
@@ -26,10 +31,11 @@
     <div class="cover-container d-flex h-100 p-3 mx-auto flex-column">
       <header class="masthead mb-auto">
         <div class="inner">
-          <img src='../images/tripodi_logo.png' height='50px'/>
+          <img src='images/tripodi_logo.png' height='50px'/>
           <h3 class="masthead-brand">στούντιο Τριπόδι</h3>
           <nav class="nav nav-masthead justify-content-center">
             <a class="nav-link" href="index.html">Αρχική</a>
+            <a class="nav-link" href="portfolio.html">Πορτφόλιο</a>
             <a class="nav-link" href="team.html">Ομάδα</a>
             <a class="nav-link active" href="#">Επικοινωνία</a>
           </nav>
@@ -37,14 +43,40 @@
       </header>
 
       <main role="main" class="inner cover">
-        <p class="lead">Από prime time σειρές ως μικρού μήκους ταινίες και από ντοκιμαντέρ ως corporate videos, μη διστάσετε να επικοινωνήσετε μαζί μας ώστε να μιλήσουμε<br/>για το επόμενο πρότζεκτ σας.</p>
-        <p class="lead">filiolsefski[papaki]gmail.com</p>
-        <p class="lead">Instagram: <a href="https://www.instagram.com/fili.olsefski/" target="_blank">fili.olsefski</a></p>
-        <!--<p class="lead"><a href="https://www.filiolsefski.com" target="_blank">filiolsefski.com</a></p>
-        <p class="lead"><a href="https://www.andreasvakalios.gr" target="_blank">andreasvakalios.gr</a></p>-->
-        <!--<p class="lead">
-          <a href="#" class="btn btn-lg btn-secondary">Κλείσε κλήση</a>
-        </p>-->
+        <p class="lead">Από prime time σειρές ως μικρού μήκους ταινίες και από ντοκιμαντέρ ως corporate videos, μη διστάσετε να επικοινωνήσετε μαζί μας ώστε να μιλήσουμε<br/>για το επόμενο πρότζεκτ σας. Φτιάχνουμε και ωραίο τσάι :)</p>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-row-two">
+            <input type="text" name="name" placeholder="Όνομα *" aria-label="Όνομα" data-en="Name *" autocomplete="name">
+            <input type="text" name="email" inputmode="email" placeholder="Email *" aria-label="Email" data-en="Email *" autocomplete="email">
+          </div>
+          <div class="form-row-two">
+            <input type="tel" name="phone" placeholder="Τηλέφωνο" aria-label="Τηλέφωνο" data-en="Phone" autocomplete="tel">
+            <input type="text" name="deadline" placeholder="Προθεσμία" aria-label="Προθεσμία" data-en="Deadline">
+          </div>
+          <select name="type" aria-label="Είδος έργου">
+            <option value="" data-en="Type of project">Είδος έργου</option>
+            <option data-en="Short film">Ταινία μικρού μήκους</option>
+            <option data-en="Feature film">Ταινία μεγάλου μήκους</option>
+            <option data-en="Short documentary">Ντοκιμαντέρ μικρού μήκους</option>
+            <option data-en="Feature documentary">Ντοκιμαντέρ μεγάλου μήκους</option>
+            <option data-en="TV series">Τηλεοπτική σειρά</option>
+            <option data-en="Commercial / corporate video">Διαφήμιση / corporate video</option>
+            <option data-en="Music video">Μουσικό βίντεο</option>
+            <option data-en="Other">Άλλο</option>
+          </select>
+          <fieldset>
+            <legend data-en="What do you need?">Τι χρειάζεστε;</legend>
+            <label class="check"><input type="checkbox" name="needs" value="Χρωματική διόρθωση"><span data-en="Colour correction">Χρωματική διόρθωση</span></label>
+            <label class="check"><input type="checkbox" name="needs" value="Ψηφιακά εφέ"><span data-en="VFX">Ψηφιακά εφέ</span></label>
+            <label class="check"><input type="checkbox" name="needs" value="Τίτλοι"><span data-en="Titles">Τίτλοι</span></label>
+            <label class="check"><input type="checkbox" name="needs" value="DCP"><span>DCP</span></label>
+          </fieldset>
+          <textarea name="message" rows="5" placeholder="Μήνυμα *" aria-label="Μήνυμα" data-en="Message *"></textarea>
+          <input type="text" name="_gotcha" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-error" id="form-error" hidden></p>
+          <button type="submit" class="btn btn-gold" data-en="Send">Αποστολή</button>
+          <p class="form-note" id="form-note" hidden></p>
+        </form>
       </main>
 
       <footer class="mastfoot mt-auto">
@@ -55,12 +87,7 @@
     </div>
 
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-    <script>window.jQuery || document.write('<script src="../../assets/js/vendor/jquery-slim.min.js"><\/script>')</script>
-    <script src="../../assets/js/vendor/popper.min.js"></script>
-    <script src="../../dist/js/bootstrap.min.js"></script>
+    <script src="contact.js"></script>
+
   </body>
 </html>

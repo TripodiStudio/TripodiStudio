@@ -44,7 +44,7 @@ body {
   
   
   /* Location of the image */
-  background-image: url(images/yama_master_03_2048_858_NOsubs00018433.jpg);
+  background-image: var(--page-background, url(images/yama_master_03_2048_858_NOsubs00018433.jpg));
   /*background-image: url(images/mila1_fili_olsefski.jpg);*/
   /* Background image is centered vertically and horizontally at all times */
   background-position: center center;
