@@ -397,7 +397,7 @@ body::before {
 
 .contact-form .btn-gold {
   display: block;
-  margin: .5rem auto 0;
+  margin: 3rem auto 0; /* 48px above, three times the 16px it had */
   font-size: 1.1rem;
 }
 
