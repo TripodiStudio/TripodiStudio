@@ -90,14 +90,14 @@ body::before {
   font-weight: 700;
   color: #1a1a1a;
   text-shadow: none;
-  background-color: #c9a24b;
+  background-color: #d6a73e; /* the original gold #c9a24b with 20% more saturation */
   border: 0;
   border-radius: 5px;
 }
 
 .btn-gold:hover,
 .btn-gold:focus {
-  background-color: #dcb860;
+  background-color: #e8bd54; /* the original hover gold #dcb860 with 20% more saturation */
 }
 
 
@@ -320,7 +320,7 @@ body::before {
  * Contact form
  */
 .contact-form {
-  margin: 2rem auto 0;
+  margin: 2rem auto 3rem;
   text-align: left;
 }
 
@@ -432,7 +432,7 @@ body::before {
   display: flex;
   justify-content: center;
   gap: 1rem;
-  margin-top: .4rem;
+  margin-top: .5rem;
 }
 
 .footer-social a,
@@ -449,8 +449,8 @@ body::before {
 }
 
 .footer-social svg {
-  width: 1.3rem;
-  height: 1.3rem;
+  width: 1.8rem;
+  height: 1.8rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -472,6 +472,46 @@ body::before {
 .portfolio-container {
   position: relative;
   z-index: 1;
+}
+
+/* Space between the menu and the first portrait on the Team page. The header's own
+   margin disappears there, because the page is taller than the window */
+.person:first-child {
+  margin-top: 2.5rem;
+}
+
+/* Menu items turn the gold of the buttons when pointed at */
+.nav-masthead .nav-link {
+  transition: color .2s, border-color .2s;
+}
+
+.nav-masthead .nav-link:hover,
+.nav-masthead .nav-link:focus {
+  color: #d6a73e;
+  border-bottom-color: #d6a73e;
+}
+
+/* The logo, painted with the rainbow of the background stripe: the logo picture is used
+   as a stencil over a rainbow, and the colours slide along on hover, like the buttons used to */
+.logo-link {
+  display: inline-block;
+  background-image: linear-gradient(90deg, #f2334a, #ff8a1f, #ffd21f, #2fcf5a, #17d4e6, #2f8cff, #3d5bff, #6a4dff, #b04dff, #f03bb4, #f2334a);
+  background-size: 200% 100%;
+  background-position: 0 0;
+  transition: background-position .8s ease;
+  -webkit-mask: url(images/tripodi_logo.png) 0 0 / 100% 100% no-repeat;
+  mask: url(images/tripodi_logo.png) 0 0 / 100% 100% no-repeat;
+}
+
+.logo-link:hover,
+.logo-link:focus {
+  background-position: 100% 0;
+}
+
+/* The picture itself stays in place, unseen, to give the link its size and shape */
+.logo-link img {
+  display: block;
+  opacity: 0;
 }
 
 /* ===== TEMPORARY: black background on every page, to try the look. Delete this block to bring the photos back. ===== */
