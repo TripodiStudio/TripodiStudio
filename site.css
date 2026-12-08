@@ -422,43 +422,56 @@ body::before {
   left: -9999px;
 }
 
-/* Instagram and LinkedIn under the contact form */
-.contact-social {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin: 2.5rem 0 1rem;
+.footer-social svg .dot {
+  fill: currentColor;
+  stroke: none;
 }
 
-.contact-social a,
-.contact-social a:hover,
-.contact-social a:focus {
+/* Small Instagram and LinkedIn icons in the footer of every page */
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: .4rem;
+}
+
+.footer-social a,
+.footer-social a:hover,
+.footer-social a:focus {
   display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  color: rgba(255, 255, 255, .8);
-  font-size: 1.1rem;
-  text-decoration: none;
+  color: rgba(255, 255, 255, .5); /* the same grey as the © line */
   transition: color .2s;
 }
 
-.contact-social a:hover,
-.contact-social a:focus {
+.footer-social a:hover,
+.footer-social a:focus {
   color: #c9a24b;
 }
 
-.contact-social svg {
-  width: 1.9rem;
-  height: 1.9rem;
+.footer-social svg {
+  width: 1.3rem;
+  height: 1.3rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.7;
   stroke-linecap: round;
 }
 
-.contact-social svg .dot {
-  fill: currentColor;
-  stroke: none;
+/* The rainbow wave (wave.js) is drawn behind the page; the page sits above it */
+.wave-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cover-container,
+.portfolio-container {
+  position: relative;
+  z-index: 1;
 }
 
 /* ===== TEMPORARY: black background on every page, to try the look. Delete this block to bring the photos back. ===== */
