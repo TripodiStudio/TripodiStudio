@@ -422,6 +422,45 @@ body::before {
   left: -9999px;
 }
 
+/* Instagram and LinkedIn under the contact form */
+.contact-social {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.contact-social a,
+.contact-social a:hover,
+.contact-social a:focus {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: rgba(255, 255, 255, .8);
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.contact-social a:hover,
+.contact-social a:focus {
+  color: #c9a24b;
+}
+
+.contact-social svg {
+  width: 1.9rem;
+  height: 1.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.contact-social svg .dot {
+  fill: currentColor;
+  stroke: none;
+}
+
 /* ===== TEMPORARY: black background on every page, to try the look. Delete this block to bring the photos back. ===== */
 html,
 body {
