@@ -476,8 +476,13 @@ body::before {
 
 /* Space between the menu and the first portrait on the Team page. The header's own
    margin disappears there, because the page is taller than the window */
-.person:first-child {
+.person:first-child,
+.page-heading {
   margin-top: 2.5rem;
+}
+
+.page-heading + .person {
+  margin-top: 1.5rem;
 }
 
 /* Menu items turn the gold of the buttons when pointed at */
