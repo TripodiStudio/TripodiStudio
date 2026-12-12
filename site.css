@@ -64,6 +64,20 @@ body::before {
   }
 }
 
+/* On phones: two per row, three rows (2 + 2 + 2), each laurel centred in its half */
+@media (max-width: 600px) {
+  .home-festivals .laurels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    row-gap: 14px;
+  }
+
+  .home-festivals .laurel {
+    margin: 0 4px;
+  }
+}
+
 /* Each laurel fits its own name, so the branches sit close to the text on both sides */
 .home-festivals .laurel {
   gap: 0;
