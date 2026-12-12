@@ -474,6 +474,13 @@ body::before {
   z-index: 1;
 }
 
+/* Always use the full width the layout allows (42em), so the header has the same
+   room on every page. Without this the box shrinks to its content, and on the home
+   page the logo got squeezed between the name and the menu */
+.cover-container {
+  width: 100%;
+}
+
 /* Space between the menu and the first portrait on the Team page. The header's own
    margin disappears there, because the page is taller than the window */
 .person:first-child,
