@@ -1,7 +1,7 @@
 /*
- * Every now and then a fat rainbow stripe sweeps across the black background from left
- * to right. It slants from the top-left corner to the bottom-right one, covers about a
- * third of the window's width, and its colours ripple as it moves. A halftone dot pattern sits
+ * Every now and then a fat rainbow stripe sweeps across the black background, each time
+ * at a random slant and in a random direction. It is wider than the window, and its
+ * colours ripple as it moves. A halftone dot pattern sits
  * on top of it, like a print.
  *
  * Settings you can change:
@@ -10,7 +10,7 @@ var STRIPE_FIRST = 2000;      // milliseconds before the first stripe after a pa
 var STRIPE_GAP_MIN = 8000;    // shortest wait between stripes, in milliseconds
 var STRIPE_GAP_MAX = 14000;   // longest wait between stripes
 var STRIPE_LENGTH = 3250;     // how long one sweep takes, in milliseconds
-var STRIPE_WIDTH = 4 / 3;     // how fat the stripe is, as a part of the window's width
+var STRIPE_WIDTH = 4 / 3;     // how fat the stripe is, as a part of the window measured the way it travels
 var STRIPE_STRENGTH = 0.6;    // brightness, from 0 (invisible) to 1 (full colour)
 var STRIPE_RIPPLE = 1;        // how wavy: 0 is straight, 2 is very wavy
 var HALFTONE_SIZE = 7;        // distance between the halftone dots, in pixels
@@ -123,7 +123,9 @@ var HALFTONE_SOLID = 0.3;     // how much plain colour shows between the dots: 0
     sweep = {
       began: performance.now(),
       hue: Math.random(),         // where the rainbow starts, so each stripe is a little different
-      seed: Math.random() * 100   // so the ripples are different each time
+      seed: Math.random() * 100,  // so the ripples are different each time
+      angle: Math.random() * Math.PI,       // the slant of the stripe, any angle
+      forward: Math.random() < 0.5 ? 1 : -1 // which of the two sides it comes in from
     };
     requestAnimationFrame(frame);
   }
@@ -153,19 +155,24 @@ var HALFTONE_SOLID = 0.3;     // how much plain colour shows between the dots: 0
   }
 
   function drawStripe(t, time) {
-    // Work in a frame turned to the window's diagonal: "along" runs down the stripe,
-    // from the top-left corner to the bottom-right one, and "across" runs sideways over it
-    var angle = Math.atan2(height, width);
+    // Work in a frame turned to this sweep's slant: "along" runs down the length of the
+    // stripe and "across" is the way it travels
+    var angle = sweep.angle;
     var cos = Math.cos(angle), sin = Math.sin(angle);
-    var alongStart = 0, alongEnd = width * cos + height * sin;
-    var acrossTopRight = -width * sin, acrossBottomLeft = height * cos;
-    var fat = width * STRIPE_WIDTH;                    // measured straight across the stripe
+    var corners = [[0, 0], [width, 0], [0, height], [width, height]];
+    var alongs = corners.map(function (c) { return c[0] * cos + c[1] * sin; });
+    var acrosses = corners.map(function (c) { return -c[0] * sin + c[1] * cos; });
+    var alongStart = Math.min.apply(null, alongs), alongEnd = Math.max.apply(null, alongs);
+    var acrossMin = Math.min.apply(null, acrosses), acrossMax = Math.max.apply(null, acrosses);
+    var fat = (acrossMax - acrossMin) * STRIPE_WIDTH;  // the same look whichever way it travels
     var margin = 60 * STRIPE_RIPPLE + 40;
 
-    // The stripe slides from fully off the left side to fully off the right side
+    // The stripe slides from fully off one side of the window to fully off the other
     var ease = t * t * (3 - 2 * t) * 0.5 + t * 0.5;     // a gentle start and finish
-    var middle = acrossBottomLeft + fat / 2 + margin -
-      ease * (acrossBottomLeft - acrossTopRight + fat + margin * 2);
+    var travel = ease * (acrossMax - acrossMin + fat + margin * 2);
+    var middle = sweep.forward > 0
+      ? acrossMax + fat / 2 + margin - travel
+      : acrossMin - fat / 2 - margin + travel;
     var fadeIn = Math.min(1, t / 0.08), fadeOut = Math.min(1, (1 - t) / 0.08);
     var strength = STRIPE_STRENGTH * Math.min(fadeIn, fadeOut);
 
